@@ -63,7 +63,7 @@ export async function onRequestPost({request, env}) {
           `Datensatz: ${prefix}/anfrage.json`
         ].join('\n');
         const mail = await fetch('https://api.resend.com/emails', {
-          method:'POST', headers:{'Authorization':`Bearer ${env.RESEND_API_KEY}`,'Content-Type':'application/json'},
+          method:'POST', headers:{'Authorization':`Bearer ${env.RESEND_API_KEY}`,'Content-Type':'application/json'},'User-Agent': 'madebybuerki/1.0',
           body:JSON.stringify({from:env.NOTIFY_FROM,to:[env.NOTIFY_TO],subject:`Neue made by bürki Anfrage ${id.slice(0,8)}`,text,reply_to:email})
         });
         notification = mail.ok ? 'gesendet' : 'fehlgeschlagen';
